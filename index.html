@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="google" content="notranslate">
   <title>TRACKLINK — Control de Choferes y Unidades</title>
   <style>
     :root {
@@ -156,17 +157,6 @@
       margin-bottom: 3px;
     }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-    .actions a {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 9px;
-      border-radius: 7px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: var(--accent-2);
-      color: #fff;
-    }
     .qr-box {
       display: flex;
       flex-direction: column;
@@ -278,7 +268,6 @@
 </head>
 <body>
 
-  <!-- ======================= PANEL PRINCIPAL (OPERADOR) ======================= -->
   <div id="adminView">
     <header>
       <div class="brand">
@@ -307,7 +296,6 @@
     </header>
 
     <main>
-      <!-- 1. MONITOREO -->
       <section id="tab-monitoreo" class="grid">
         <div class="card">
           <div class="row" style="justify-content:space-between;">
@@ -331,7 +319,6 @@
         <div class="grid grid-3" id="monitoreoGrid"></div>
       </section>
 
-      <!-- 2. CÓDIGOS QR POR PLACA -->
       <section id="tab-qrs" class="grid hidden">
         <div class="card no-print">
           <div class="row" style="justify-content:space-between; margin-bottom:10px;">
@@ -354,7 +341,6 @@
         <div class="grid grid-3 qr-grid-print" id="qrGrid"></div>
       </section>
 
-      <!-- 3. DIRECTORIO -->
       <section id="tab-directorio" class="grid hidden">
         <div class="card">
           <h3>Directorio de Unidades (2 Conductores + 1 Transportista)</h3>
@@ -376,7 +362,6 @@
         </div>
       </section>
 
-      <!-- 4. REGISTRAR CHOFER (MANUAL OPERADOR) -->
       <section id="tab-registrar" class="grid hidden">
         <div class="card" style="max-width:540px;">
           <h3>Registrar o Actualizar Chofer</h3>
@@ -410,7 +395,6 @@
         </div>
       </section>
 
-      <!-- 5. HISTORIAL -->
       <section id="tab-historial" class="grid hidden">
         <div class="card">
           <h3>Historial de Registros y Cambios</h3>
@@ -433,7 +417,6 @@
         </div>
       </section>
 
-      <!-- 6. LINK PARA REGISTRO -->
       <section id="tab-link" class="grid hidden">
         <div class="card" style="max-width:650px;">
           <h3>Link General y Links por Placa para Conductor</h3>
@@ -457,7 +440,6 @@
     </main>
   </div>
 
-  <!-- ======================= VISTA EXCLUSIVA CONDUCTOR (QR) ======================= -->
   <div id="choferView" class="chofer-wrapper hidden">
     <div class="chofer-card">
       <div class="chofer-hero">
@@ -523,7 +505,6 @@
     </div>
   </div>
 
-  <!-- MODAL QR GRANDE -->
   <div id="qrModal" class="modal-bg hidden" onclick="if(event.target===this)cerrarModalQR()">
     <div class="modal-card">
       <h3 style="margin:0 0 4px;" id="modalPlacaTitle">PLACA</h3>
@@ -799,4 +780,190 @@ function renderMonitoreo() {
   const q = (document.getElementById("searchInput").value || "").toLowerCase();
   const est = document.getElementById("filterEstado").value;
   const filtradas = unidades.filter(u => {
-    const match
+    const matchEst = !est || u.estado === est;
+    const matchQ = !q ||
+      u.placa.toLowerCase().includes(q) ||
+      (u.c1 || "").toLowerCase().includes(q) ||
+      (u.c2 || "").toLowerCase().includes(q) ||
+      u.transportista.toLowerCase().includes(q);
+    return matchEst && matchQ;
+  });
+
+  const grid = document.getElementById("monitoreoGrid");
+  if (!filtradas.length) {
+    grid.innerHTML = `<div class="card muted">No hay unidades que coincidan con el filtro.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtradas.map(u => {
+    const wa1 = toWaNumber(u.tel1);
+    const wa2 = toWaNumber(u.tel2);
+    const waT = toWaNumber(u.telTrans);
+    const linkReg = getRegistroUrl(u.placa);
+    const esIncorrecto = u.estado === "Dato incorrecto";
+
+    return `
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <span class="unit-placa">${u.placa}</span>
+          <span class="badge ${badgeClass(u.estado)}">${u.estado}</span>
+        </div>
+
+        <div class="driver-slot">
+          <div class="driver-slot-head">
+            <b>Transportista</b>
+            ${waT ? `<a target="_blank" style="text-decoration:none; background:#0c364f; color:#fff; padding:2px 7px; border-radius:6px; font-size:0.72rem; font-weight:700;" href="https://wa.me/${waT}?text=${encodeURIComponent('Hola, estado de la unidad ' + u.placa + ': ' + u.estado)}">WhatsApp</a>` : ""}
+          </div>
+          <div>${u.transportista} · <span>${u.telTrans}</span></div>
+        </div>
+
+        <div class="driver-slot">
+          <div class="driver-slot-head">
+            <b>Conductor 1</b>
+            <div class="row" style="gap:4px;">
+              ${wa1 ? `<a target="_blank" style="text-decoration:none; background:#16a34a; color:#fff; padding:2px 7px; border-radius:6px; font-size:0.72rem; font-weight:700;" href="https://wa.me/${wa1}?text=${encodeURIComponent('Hola, confirma tu registro en ' + u.placa + ': ' + linkReg)}">WA</a>` : ""}
+              ${u.c1 || u.tel1 ? `<button type="button" class="mini bad" onclick="quitarConductor('${u.placa}', 1)">Quitar conductor 1</button>` : ""}
+            </div>
+          </div>
+          <div>${u.c1 ? `${u.c1} ·${u.tel1 || "sin tel."}` : "<em class='muted'>Sin asignar</em>"}</div>
+        </div>
+
+        <div class="driver-slot">
+          <div class="driver-slot-head">
+            <b>Conductor 2</b>
+            <div class="row" style="gap:4px;">
+              ${wa2 ? `<a target="_blank" style="text-decoration:none; background:#16a34a; color:#fff; padding:2px 7px; border-radius:6px; font-size:0.72rem; font-weight:700;" href="https://wa.me/${wa2}?text=${encodeURIComponent('Hola, confirma tu registro en ' + u.placa + ': ' + linkReg)}">WA</a>` : ""}
+              ${u.c2 || u.tel2 ? `<button type="button" class="mini bad" onclick="quitarConductor('${u.placa}', 2)">Quitar conductor 2</button>` : ""}
+            </div>
+          </div>
+          <div>${u.c2 ? `${u.c2} ·${u.tel2 || "sin tel."}` : "<em class='muted'>Sin asignar</em>"}</div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="mini primary" onclick="abrirModalQR('${u.placa}')">Ver QR</button>
+          <button type="button" class="mini ok" onclick="cambiarEstado('${u.placa}','Validado')">Validar</button>
+          ${esIncorrecto
+            ? `<button type="button" class="mini warn" onclick="quitarDatoIncorrecto('${u.placa}')">Quitar dato incorrecto</button>`
+            : `<button type="button" class="mini bad" onclick="cambiarEstado('${u.placa}','Dato incorrecto')">Dato incorrecto</button>`
+          }
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderQRs() {
+  const grid = document.getElementById("qrGrid");
+  grid.innerHTML = unidades.map(u => {
+    const url = getRegistroUrl(u.placa);
+    const qrSrc = getQrImgUrl(url, 220);
+    return `
+      <div class="card" style="text-align:center;">
+        <div class="unit-placa">${u.placa}</div>
+        <div class="muted">${u.transportista}</div>
+        <div class="qr-box">
+          <img src="${qrSrc}" alt="QR ${u.placa}" width="180" height="180" loading="lazy">
+          <div class="muted" style="font-size:0.74rem;">Escanea para registrar conductor</div>
+        </div>
+        <div class="actions no-print" style="justify-content:center;">
+          <button type="button" class="mini primary" onclick="copiarTexto('${url}')">Copiar link</button>
+          <a href="${qrSrc}" download="QR_${u.placa}.png" target="_blank" style="text-decoration:none; background:#0c364f; color:#fff; padding:5px 9px; border-radius:7px; font-size:0.76rem; font-weight:700;">Descargar</a>
+          <button type="button" class="mini ok" onclick="abrirModoChofer('${u.placa}')">Probar</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderDirectorio() {
+  const body = document.getElementById("directorioBody");
+  body.innerHTML = unidades.map(u => `
+    <tr>
+      <td><b>${u.placa}</b></td>
+      <td>${u.transportista}<br><span class="muted">${u.telTrans}</span></td>
+      <td>${u.c1 || "—"}<br><span class="muted">${u.tel1 || ""}</span></td>
+      <td>${u.c2 || "—"}<br><span class="muted">${u.tel2 || ""}</span></td>
+      <td><span class="badge ${badgeClass(u.estado)}">${u.estado}</span></td>
+      <td>
+        <div class="row" style="gap:4px;">
+          <button type="button" class="mini primary" onclick="abrirModalQR('${u.placa}')">QR</button>
+          ${u.estado === "Dato incorrecto"
+            ? `<button type="button" class="mini warn" onclick="quitarDatoIncorrecto('${u.placa}')">Quitar error</button>`
+            : `<button type="button" class="mini bad" onclick="cambiarEstado('${u.placa}','Dato incorrecto')">Error</button>`}
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function renderSelects() {
+  const opts = unidades.map(u => `<option value="${u.placa}">${u.placa} — ${u.transportista}</option>`).join("");
+  document.getElementById("regPlaca").innerHTML = opts;
+  document.getElementById("testPlacaSelect").innerHTML = opts;
+  document.getElementById("choferPlacaSelect").innerHTML = opts;
+}
+
+function renderHistorial() {
+  const body = document.getElementById("historialBody");
+  if (!historial.length) {
+    body.innerHTML = `<tr><td colspan="7" class="muted">Aún no hay registros o cambios en el historial.</td></tr>`;
+    return;
+  }
+  body.innerHTML = historial.map(h => `
+    <tr>
+      <td>${h.fecha}</td>
+      <td><b>${h.placa}</b></td>
+      <td>${h.accion}</td>
+      <td>${h.nombre || "—"}</td>
+      <td>${h.tel || "—"}</td>
+      <td>${h.turno || "—"}</td>
+      <td>${h.origen}</td>
+    </tr>
+  `).join("");
+}
+
+async function registrarCambio(u, accion, nombre, tel, turno, origen, msgToast) {
+  const histEntry = {
+    fecha: new Date().toLocaleString("es-EC"),
+    placa: u.placa, accion, nombre: nombre || "", tel: tel || "", turno: turno || u.turno, origen
+  };
+  historial.unshift(histEntry);
+  guardarLocal();
+  renderTodo();
+  const ok = await guardarUnidadEnSupabase(u);
+  await guardarHistorialEnSupabase(histEntry);
+  if (ok) await cargarDesdeSupabase(false);
+  toast(msgToast);
+}
+
+async function cambiarEstado(placa, nuevoEstado) {
+  const u = unidades.find(x => x.placa === placa);
+  if (!u) return;
+  u.estado = nuevoEstado;
+  await registrarCambio(u, "Estado: " + nuevoEstado, "", "", u.turno, "Operador", "Unidad " + placa + " -> " + nuevoEstado);
+}
+
+async function quitarDatoIncorrecto(placa) {
+  const u = unidades.find(x => x.placa === placa);
+  if (!u) return;
+  u.estado = (u.c1 || u.c2) ? "Validado" : "Sin asignar";
+  await registrarCambio(u, "Se quitó Dato incorrecto", "", "", u.turno, "Operador", "Se quitó Dato incorrecto en " + placa);
+}
+
+async function quitarConductor(placa, num) {
+  const u = unidades.find(x => x.placa === placa);
+  if (!u) return;
+  const anterior = num === 1 ? u.c1 : u.c2;
+  if (num === 1) { u.c1 = ""; u.tel1 = ""; }
+  else { u.c2 = ""; u.tel2 = ""; }
+  if (!u.c1 && !u.c2) u.estado = "Sin asignar";
+  await registrarCambio(u, "Quitar Conductor " + num, anterior || "(vacío)", "", u.turno, "Operador", "Se quitó Conductor " + num + " de " + placa);
+}
+
+async function guardarRegistroManual() {
+  const placa = document.getElementById("regPlaca").value;
+  const slot = parseInt(document.getElementById("regSlot").value, 10);
+  const nombre = document.getElementById("regNombre").value.trim();
+  const tel = document.getElementById("regTel").value.trim();
+  const turno = document.getElementById("regTurno").value;
+  if (!nombre) { toast("Ingresa el nombre del conductor.");
