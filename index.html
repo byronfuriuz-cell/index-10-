@@ -1,11 +1,14 @@
-<!DOCTYPE html>
+SUPABASE_URL = "https://ggeedlkrshqfduahmzex.supabase.co"
+SUPABASE_KEY = "sb_publishable_EL9Z5d0TrsvVgeFjznsDWQ_aK9YC2vS"
+
+html_v4 = f"""<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>TRACKLINK — Control de Choferes y Unidades</title>
   <style>
-    :root {
+    :root {{
       --tl-cyan: #15bdf0;
       --tl-cyan-dark: #0ca6d6;
       --tl-navy: #062639;
@@ -19,17 +22,17 @@
       --accent-2: #16a34a;
       --warn: #d97706;
       --bad: #dc2626;
-    }
-    * { box-sizing: border-box; }
-    body {
+    }}
+    * {{ box-sizing: border-box; }}
+    body {{
       margin: 0;
       min-height: 100vh;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-    }
-    header {
+    }}
+    header {{
       position: sticky;
       top: 0;
       z-index: 20;
@@ -42,9 +45,9 @@
       align-items: center;
       justify-content: flex-start;
       box-shadow: 0 4px 16px rgba(6, 38, 57, 0.16);
-    }
-    .brand { display: flex; align-items: center; gap: 8px; margin-right: 6px; }
-    .brand span.tag {
+    }}
+    .brand {{ display: flex; align-items: center; gap: 8px; margin-right: 6px; }}
+    .brand span.tag {{
       font-size: 0.72rem;
       color: var(--tl-navy);
       background: rgba(255, 255, 255, 0.7);
@@ -52,10 +55,24 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 700;
-    }
-    .nav { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    button, select, input { font: inherit; color: inherit; }
-    button {
+    }}
+    .sync-pill {{
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }}
+    .sync-pill.err {{
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }}
+    .nav {{ display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }}
+    button, select, input {{ font: inherit; color: inherit; }}
+    button {{
       cursor: pointer;
       border: 1px solid var(--border);
       background: var(--panel);
@@ -65,45 +82,44 @@
       font-size: 0.85rem;
       font-weight: 600;
       transition: 0.15s ease;
-    }
-    button:hover { border-color: var(--tl-cyan-dark); }
-    button.mini { padding: 4px 8px; font-size: 0.75rem; }
-    header button { border-color: rgba(6, 38, 57, 0.2); background: rgba(255, 255, 255, 0.9); }
-    header button.active { background: var(--tl-navy); color: #ffffff; border-color: var(--tl-navy); }
-    button.primary { background: var(--tl-navy); color: #ffffff; border-color: var(--tl-navy); font-weight: 700; }
-    button.primary:hover { background: var(--tl-navy-2); }
-    button.warn { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
-    button.bad { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-    button.ok { background: #dcfce7; border-color: #22c55e; color: #166534; }
-    main { max-width: 1200px; margin: 0 auto; padding: 22px 16px 48px; }
-    .grid { display: grid; gap: 14px; }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(315px, 1fr)); }
-    .card {
+    }}
+    button:hover {{ border-color: var(--tl-cyan-dark); }}
+    button.mini {{ padding: 4px 8px; font-size: 0.75rem; }}
+    header button {{ border-color: rgba(6, 38, 57, 0.2); background: rgba(255, 255, 255, 0.9); }}
+    header button.active {{ background: var(--tl-navy); color: #ffffff; border-color: var(--tl-navy); }}
+    button.primary {{ background: var(--tl-navy); color: #ffffff; border-color: var(--tl-navy); font-weight: 700; }}
+    button.primary:hover {{ background: var(--tl-navy-2); }}
+    button.warn {{ background: #fef3c7; border-color: #f59e0b; color: #92400e; }}
+    button.bad {{ background: #fee2e2; border-color: #ef4444; color: #991b1b; }}
+    button.ok {{ background: #dcfce7; border-color: #22c55e; color: #166534; }}
+    main {{ max-width: 1200px; margin: 0 auto; padding: 22px 16px 48px; }}
+    .grid {{ display: grid; gap: 14px; }}
+    .grid-3 {{ grid-template-columns: repeat(auto-fit, minmax(315px, 1fr)); }}
+    .card {{
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
       box-shadow: 0 6px 18px rgba(6, 38, 57, 0.07);
-    }
-    .card h3 { margin: 0 0 8px; color: var(--tl-navy); }
-    .muted { color: var(--muted); font-size: 0.85rem; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
-    .field label { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
-    input, select {
+    }}
+    .card h3 {{ margin: 0 0 8px; color: var(--tl-navy); }}
+    .muted {{ color: var(--muted); font-size: 0.85rem; }}
+    .row {{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }}
+    .field {{ display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }}
+    .field label {{ font-size: 0.82rem; color: var(--muted); font-weight: 700; }}
+    input, select {{
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 9px 11px;
       width: 100%;
-    }
-    input:focus, select:focus {
+    }}
+    input:focus, select:focus {{
       outline: none;
       border-color: var(--tl-cyan-dark);
       box-shadow: 0 0 0 3px rgba(21, 189, 240, 0.22);
-    }
-    .badge {
+    }}
+    .badge {{
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -112,38 +128,38 @@
       padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid transparent;
-    }
-    .b-ok { background: #dcfce7; color: #166534; border-color: #86efac; }
-    .b-pend { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-    .b-bad { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-    .b-none { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
-    .status-banner {
+    }}
+    .b-ok {{ background: #dcfce7; color: #166534; border-color: #86efac; }}
+    .b-pend {{ background: #fef3c7; color: #92400e; border-color: #fcd34d; }}
+    .b-bad {{ background: #fee2e2; color: #991b1b; border-color: #fca5a5; }}
+    .b-none {{ background: #e2e8f0; color: #334155; border-color: #cbd5e1; }}
+    .status-banner {{
       padding: 10px 13px;
       border-radius: 10px;
       font-size: 0.84rem;
       margin-bottom: 12px;
       border: 1px solid transparent;
-    }
-    .status-banner.public { background: #dcfce7; color: #166534; border-color: #86efac; }
-    .status-banner.local { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-    .unit-placa { font-size: 1.18rem; font-weight: 800; letter-spacing: 0.04em; color: var(--tl-navy); }
-    .driver-slot {
+    }}
+    .status-banner.public {{ background: #dcfce7; color: #166534; border-color: #86efac; }}
+    .status-banner.local {{ background: #fef3c7; color: #92400e; border-color: #fcd34d; }}
+    .unit-placa {{ font-size: 1.18rem; font-weight: 800; letter-spacing: 0.04em; color: var(--tl-navy); }}
+    .driver-slot {{
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
       margin-top: 8px;
       font-size: 0.86rem;
-    }
-    .driver-slot-head {
+    }}
+    .driver-slot-head {{
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
       margin-bottom: 3px;
-    }
-    .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-    .actions a {
+    }}
+    .actions {{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }}
+    .actions a {{
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -153,9 +169,8 @@
       font-weight: 700;
       background: var(--accent-2);
       color: #fff;
-    }
-    .actions a.wa-trans { background: #0c364f; }
-    .qr-box {
+    }}
+    .qr-box {{
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -166,16 +181,16 @@
       border-radius: 10px;
       margin-top: 10px;
       text-align: center;
-    }
-    .qr-box img {
+    }}
+    .qr-box img {{
       border-radius: 8px;
       border: 2px solid #fff;
       box-shadow: 0 2px 8px rgba(6, 38, 57, 0.12);
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
-    .toast {
+    }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 0.84rem; }}
+    th, td {{ text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: middle; }}
+    th {{ color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }}
+    .toast {{
       position: fixed;
       bottom: 16px;
       right: 16px;
@@ -189,8 +204,8 @@
       max-width: 390px;
       display: none;
       font-weight: 600;
-    }
-    .modal-bg {
+    }}
+    .modal-bg {{
       position: fixed;
       inset: 0;
       z-index: 100;
@@ -199,8 +214,8 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-    }
-    .modal-card {
+    }}
+    .modal-card {{
       background: #fff;
       border-radius: 16px;
       padding: 22px;
@@ -208,15 +223,15 @@
       max-width: 390px;
       text-align: center;
       box-shadow: 0 16px 40px rgba(0,0,0,0.3);
-    }
-    .chofer-wrapper {
+    }}
+    .chofer-wrapper {{
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-    }
-    .chofer-card {
+    }}
+    .chofer-card {{
       width: 100%;
       max-width: 460px;
       background: var(--panel);
@@ -224,16 +239,16 @@
       border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 12px 30px rgba(6, 38, 57, 0.14);
-    }
-    .chofer-hero {
+    }}
+    .chofer-hero {{
       background: var(--tl-cyan);
       padding: 20px 16px 16px;
       text-align: center;
       border-bottom: 3px solid var(--tl-navy);
-    }
-    .chofer-hero p { margin: 6px 0 0; color: #fff; font-weight: 700; font-size: 0.9rem; }
-    .chofer-body { padding: 18px; }
-    .placa-pill {
+    }}
+    .chofer-hero p {{ margin: 6px 0 0; color: #fff; font-weight: 700; font-size: 0.9rem; }}
+    .chofer-body {{ padding: 18px; }}
+    .placa-pill {{
       display: inline-block;
       background: var(--tl-navy);
       color: #fff;
@@ -243,10 +258,10 @@
       font-size: 1.15rem;
       letter-spacing: 0.05em;
       margin-bottom: 6px;
-    }
-    .turno-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .turno-btns button.sel { border-color: var(--tl-navy); background: rgba(21, 189, 240, 0.28); font-weight: 800; }
-    .confirm-box {
+    }}
+    .turno-btns {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }}
+    .turno-btns button.sel {{ border-color: var(--tl-navy); background: rgba(21, 189, 240, 0.28); font-weight: 800; }}
+    .confirm-box {{
       margin-top: 14px;
       background: #f0fdf4;
       border: 1px solid #86efac;
@@ -254,14 +269,14 @@
       padding: 13px;
       border-radius: 10px;
       font-size: 0.92rem;
-    }
-    .hidden { display: none !important; }
-    @media print {
-      header, .no-print { display: none !important; }
-      body { background: #fff; }
-      .qr-grid-print { grid-template-columns: repeat(3, 1fr) !important; }
-      .card { box-shadow: none; border: 1px solid #000; page-break-inside: avoid; }
-    }
+    }}
+    .hidden {{ display: none !important; }}
+    @media print {{
+      header, .no-print {{ display: none !important; }}
+      body {{ background: #fff; }}
+      .qr-grid-print {{ grid-template-columns: repeat(3, 1fr) !important; }}
+      .card {{ box-shadow: none; border: 1px solid #000; page-break-inside: avoid; }}
+    }}
   </style>
 </head>
 <body>
@@ -281,6 +296,7 @@
           </g>
         </svg>
         <span class="tag">Panel Abierto</span>
+        <span id="syncBadge" class="sync-pill">Supabase: Conectando...</span>
       </div>
       <nav class="nav" id="nav">
         <button data-tab="monitoreo" class="active">Monitoreo</button>
@@ -289,6 +305,7 @@
         <button data-tab="registrar">Registrar Chofer</button>
         <button data-tab="historial">Historial</button>
         <button data-tab="link">Link Conductor</button>
+        <button type="button" onclick="sincronizarAhora(true)">Actualizar</button>
       </nav>
     </header>
 
@@ -299,7 +316,7 @@
           <div class="row" style="justify-content:space-between;">
             <div>
               <h3>Vista de Monitoreo en Tiempo Real</h3>
-              <div class="muted">10 unidades con <b>2 conductores y 1 transportista</b>. Teléfonos en formato local <b>09</b>.</div>
+              <div class="muted">Sincronizado con <b>Supabase</b> (auto-actualización cada 8 s). 10 unidades con <b>2 conductores y 1 transportista</b>.</div>
             </div>
             <div class="row">
               <input id="searchInput" type="search" placeholder="Buscar placa, chofer o transportista..." style="width:240px;">
@@ -329,9 +346,9 @@
           </div>
           <div id="qrStatusBanner" class="status-banner local"></div>
           <div class="field" style="margin-bottom:0;">
-            <label for="publicBaseUrl">URL de GitHub Pages (opcional — solo llénalo si quieres pre-generar los QR antes de subirlo)</label>
+            <label for="publicBaseUrl">URL de GitHub Pages (opcional)</label>
             <div class="row">
-              <input id="publicBaseUrl" type="url" placeholder="Ej: https://tu-usuario.github.io/tracklink/" style="flex:1;">
+              <input id="publicBaseUrl" type="url" placeholder="Ej: https://byronfuriuz-cell.github.io/index-10-/" style="flex:1;">
               <button type="button" class="primary" onclick="guardarPublicUrl()">Actualizar QR</button>
               <button type="button" class="mini" onclick="limpiarPublicUrl()">Usar URL automática</button>
             </div>
@@ -423,7 +440,7 @@
       <section id="tab-link" class="grid hidden">
         <div class="card" style="max-width:650px;">
           <h3>Link General y Links por Placa para Conductor</h3>
-          <p class="muted">Cada enlace añade <code>?modo=chofer&amp;placa=XXX</code> (compatible con GitHub Pages y cualquier celular) para abrir el formulario con la placa ya seleccionada.</p>
+          <p class="muted">Cada enlace añade <code>?modo=chofer&amp;placa=XXX</code> para abrir el formulario con la placa ya seleccionada.</p>
           <div class="field">
             <label>Link general (el conductor elige placa)</label>
             <div class="row">
@@ -496,7 +513,7 @@
           </div>
         </div>
 
-        <button type="button" class="primary" style="width:100%; padding:12px; margin-top:6px; font-size:1rem;" onclick="enviarRegistroChofer()">
+        <button type="button" id="btnConfirmarChofer" class="primary" style="width:100%; padding:12px; margin-top:6px; font-size:1rem;" onclick="enviarRegistroChofer()">
           Confirmar registro
         </button>
 
@@ -528,21 +545,24 @@
   <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = "tracklink_unidades_ec_v3";
-const HIST_KEY = "tracklink_historial_ec_v3";
+const SUPABASE_URL = "{SUPABASE_URL}";
+const SUPABASE_KEY = "{SUPABASE_KEY}";
+
+const STORAGE_KEY = "tracklink_unidades_ec_v4";
+const HIST_KEY = "tracklink_historial_ec_v4";
 const PUB_URL_KEY = "tracklink_public_url_v3";
 
 const DEFAULT_UNIDADES = [
-  { placa: "PBC-1042", transportista: "TransAndina S.A.", telTrans: "0991234501", c1: "Carlos Mendoza", tel1: "0984561201", c2: "Byron Tipán", tel2: "0984561211", estado: "Validado", turno: "Día" },
-  { placa: "PBD-2085", transportista: "Logística Quito Norte", telTrans: "0991234502", c1: "Luis Paredes", tel1: "0984561202", c2: "Pablo Vera", tel2: "0984561212", estado: "Validado", turno: "Noche" },
-  { placa: "GBA-3190", transportista: "Carga Costa Express", telTrans: "0991234503", c1: "Marco Salazar", tel1: "0984561203", c2: "Kevin Lema", tel2: "0984561213", estado: "Pendiente de validar", turno: "Día" },
-  { placa: "PBA-4412", transportista: "TransAndina S.A.", telTrans: "0991234504", c1: "Andrés Viteri", tel1: "0984561204", c2: "Esteban Cruz", tel2: "0984561214", estado: "Validado", turno: "Día" },
-  { placa: "ABC-5528", transportista: "Rutas del Austro", telTrans: "0991234505", c1: "Diego Morales", tel1: "0984561205", c2: "", tel2: "", estado: "Sin asignar", turno: "Día" },
-  { placa: "PBE-6634", transportista: "Logística Sierra Centro", telTrans: "0991234506", c1: "Jorge Cevallos", tel1: "0984561206", c2: "Iván Herrera", tel2: "0984561216", estado: "Pendiente de validar", turno: "Noche" },
-  { placa: "GSD-7741", transportista: "Carga Costa Express", telTrans: "0991234507", c1: "Fernando Torres", tel1: "0984561207", c2: "Raúl Zambrano", tel2: "0984561217", estado: "Validado", turno: "Día" },
-  { placa: "PBF-8859", transportista: "TransPichincha Ltda.", telTrans: "0991234508", c1: "Ricardo Ortiz", tel1: "0984561208", c2: "Héctor Peña", tel2: "0984561218", estado: "Dato incorrecto", turno: "Noche" },
-  { placa: "IBA-9963", transportista: "Imbabura Cargo", telTrans: "0991234509", c1: "Javier Gómez", tel1: "0984561209", c2: "Óscar Núñez", tel2: "0984561219", estado: "Validado", turno: "Día" },
-  { placa: "TBA-1127", transportista: "Tungurahua Freight", telTrans: "0991234510", c1: "", tel1: "", c2: "", tel2: "", estado: "Sin asignar", turno: "Día" }
+  {{ placa: "PBC-1042", transportista: "TransAndina S.A.", telTrans: "0991234501", c1: "Carlos Mendoza", tel1: "0984561201", c2: "Byron Tipán", tel2: "0984561211", estado: "Validado", turno: "Día" }},
+  {{ placa: "PBD-2085", transportista: "Logística Quito Norte", telTrans: "0991234502", c1: "Luis Paredes", tel1: "0984561202", c2: "Pablo Vera", tel2: "0984561212", estado: "Validado", turno: "Noche" }},
+  {{ placa: "GBA-3190", transportista: "Carga Costa Express", telTrans: "0991234503", c1: "Marco Salazar", tel1: "0984561203", c2: "Kevin Lema", tel2: "0984561213", estado: "Pendiente de validar", turno: "Día" }},
+  {{ placa: "PBA-4412", transportista: "TransAndina S.A.", telTrans: "0991234504", c1: "Andrés Viteri", tel1: "0984561204", c2: "Esteban Cruz", tel2: "0984561214", estado: "Validado", turno: "Día" }},
+  {{ placa: "ABC-5528", transportista: "Rutas del Austro", telTrans: "0991234505", c1: "Diego Morales", tel1: "0984561205", c2: "", tel2: "", estado: "Sin asignar", turno: "Día" }},
+  {{ placa: "PBE-6634", transportista: "Logística Sierra Centro", telTrans: "0991234506", c1: "Jorge Cevallos", tel1: "0984561206", c2: "Iván Herrera", tel2: "0984561216", estado: "Pendiente de validar", turno: "Noche" }},
+  {{ placa: "GSD-7741", transportista: "Carga Costa Express", telTrans: "0991234507", c1: "Fernando Torres", tel1: "0984561207", c2: "Raúl Zambrano", tel2: "0984561217", estado: "Validado", turno: "Día" }},
+  {{ placa: "PBF-8859", transportista: "TransPichincha Ltda.", telTrans: "0991234508", c1: "Ricardo Ortiz", tel1: "0984561208", c2: "Héctor Peña", tel2: "0984561218", estado: "Dato incorrecto", turno: "Noche" }},
+  {{ placa: "IBA-9963", transportista: "Imbabura Cargo", telTrans: "0991234509", c1: "Javier Gómez", tel1: "0984561209", c2: "Óscar Núñez", tel2: "0984561219", estado: "Validado", turno: "Día" }},
+  {{ placa: "TBA-1127", transportista: "Tungurahua Freight", telTrans: "0991234510", c1: "", tel1: "", c2: "", tel2: "", estado: "Sin asignar", turno: "Día" }}
 ];
 
 let unidades = [];
@@ -551,103 +571,201 @@ let turnoSeleccionado = "Día";
 let slotSeleccionado = 1;
 let currentModalPlaca = "";
 let customPublicUrl = "";
+let syncTimer = null;
 
-function cargarDatos() {
-  try {
+function sbHeaders(extra = {{}}) {{
+  return Object.assign({{
+    "apikey": SUPABASE_KEY,
+    "Authorization": "Bearer " + SUPABASE_KEY,
+    "Content-Type": "application/json"
+  }}, extra);
+}}
+
+function setSyncStatus(ok, texto) {{
+  const el = document.getElementById("syncBadge");
+  if (!el) return;
+  el.textContent = texto;
+  el.classList.toggle("err", !ok);
+}}
+
+function cargarLocal() {{
+  try {{
     const raw = localStorage.getItem(STORAGE_KEY);
     unidades = raw ? JSON.parse(raw) : structuredClone(DEFAULT_UNIDADES);
-  } catch (e) {
+  }} catch (e) {{
     unidades = structuredClone(DEFAULT_UNIDADES);
-  }
-  try {
+  }}
+  try {{
     const rawH = localStorage.getItem(HIST_KEY);
     historial = rawH ? JSON.parse(rawH) : [];
-  } catch (e) {
+  }} catch (e) {{
     historial = [];
-  }
-  try {
+  }}
+  try {{
     customPublicUrl = localStorage.getItem(PUB_URL_KEY) || "";
-  } catch (e) {
+  }} catch (e) {{
     customPublicUrl = "";
-  }
-}
+  }}
+}}
 
-function guardarDatos() {
-  try {
+function guardarLocal() {{
+  try {{
     localStorage.setItem(STORAGE_KEY, JSON.stringify(unidades));
     localStorage.setItem(HIST_KEY, JSON.stringify(historial));
-  } catch (e) {}
-}
+  }} catch (e) {{}}
+}}
 
-function guardarPublicUrl() {
+function mapRowToUnidad(r) {{
+  return {{
+    placa: r.placa,
+    transportista: r.transportista || "",
+    telTrans: r.tel_trans || "",
+    c1: r.c1 || "",
+    tel1: r.tel1 || "",
+    c2: r.c2 || "",
+    tel2: r.tel2 || "",
+    estado: r.estado || "Sin asignar",
+    turno: r.turno || "Día"
+  }};
+}}
+
+function mapUnidadToRow(u) {{
+  return {{
+    placa: u.placa,
+    transportista: u.transportista || "",
+    tel_trans: u.telTrans || "",
+    c1: u.c1 || "",
+    tel1: u.tel1 || "",
+    c2: u.c2 || "",
+    tel2: u.tel2 || "",
+    estado: u.estado || "Sin asignar",
+    turno: u.turno || "Día"
+  }};
+}}
+
+async function cargarDesdeSupabase(mostrarToast = false) {{
+  try {{
+    const [resU, resH] = await Promise.all([
+      fetch(`${{SUPABASE_URL}}/rest/v1/unidades?select=*&order=placa.asc`, {{ headers: sbHeaders() }}),
+      fetch(`${{SUPABASE_URL}}/rest/v1/historial?select=*&order=id.desc&limit=200`, {{ headers: sbHeaders() }})
+    ]);
+    if (!resU.ok) throw new Error("HTTP " + resU.status);
+    const rowsU = await resU.json();
+    if (Array.isArray(rowsU) && rowsU.length > 0) {{
+      unidades = rowsU.map(mapRowToUnidad);
+    }}
+    if (resH.ok) {{
+      const rowsH = await resH.json();
+      if (Array.isArray(rowsH)) historial = rowsH;
+    }}
+    guardarLocal();
+    setSyncStatus(true, "Supabase: Sincronizado");
+    renderTodo();
+    if (mostrarToast) toast("Datos actualizados desde Supabase");
+  }} catch (err) {{
+    setSyncStatus(false, "Supabase: Error de conexión");
+    if (mostrarToast) toast("No se pudo conectar a Supabase. Revisa RLS/API.");
+  }}
+}}
+
+async function guardarUnidadEnSupabase(u) {{
+  try {{
+    const res = await fetch(`${{SUPABASE_URL}}/rest/v1/unidades?on_conflict=placa`, {{
+      method: "POST",
+      headers: sbHeaders({{ "Prefer": "resolution=merge-duplicates,return=representation" }}),
+      body: JSON.stringify(mapUnidadToRow(u))
+    }});
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    setSyncStatus(true, "Supabase: Guardado");
+    return true;
+  }} catch (err) {{
+    setSyncStatus(false, "Supabase: Error al guardar");
+    return false;
+  }}
+}}
+
+async function guardarHistorialEnSupabase(h) {{
+  try {{
+    await fetch(`${{SUPABASE_URL}}/rest/v1/historial`, {{
+      method: "POST",
+      headers: sbHeaders({{ "Prefer": "return=minimal" }}),
+      body: JSON.stringify(h)
+    }});
+  }} catch (err) {{}}
+}}
+
+function sincronizarAhora(mostrarToast = false) {{
+  cargarDesdeSupabase(mostrarToast);
+}}
+
+function guardarPublicUrl() {{
   const val = document.getElementById("publicBaseUrl").value.trim().split("?")[0].split("#")[0];
   customPublicUrl = val;
-  try { localStorage.setItem(PUB_URL_KEY, val); } catch (e) {}
+  try {{ localStorage.setItem(PUB_URL_KEY, val); }} catch (e) {{}}
   renderTodo();
   toast(val ? "URL pública actualizada para los QR" : "Usando la URL automática");
-}
+}}
 
-function limpiarPublicUrl() {
+function limpiarPublicUrl() {{
   customPublicUrl = "";
-  try { localStorage.removeItem(PUB_URL_KEY); } catch (e) {}
+  try {{ localStorage.removeItem(PUB_URL_KEY); }} catch (e) {{}}
   document.getElementById("publicBaseUrl").value = "";
   renderTodo();
   toast("Usando la URL actual del navegador");
-}
+}}
 
-function toast(msg) {
+function toast(msg) {{
   const el = document.getElementById("toast");
   el.textContent = msg;
   el.style.display = "block";
   clearTimeout(window._tToast);
-  window._tToast = setTimeout(() => { el.style.display = "none"; }, 2800);
-}
+  window._tToast = setTimeout(() => {{ el.style.display = "none"; }}, 2800);
+}}
 
-/* Obtiene la URL base limpia, 100% compatible con GitHub Pages y dominios HTTPS */
-function getBaseUrl() {
+function getBaseUrl() {{
   if (customPublicUrl) return customPublicUrl;
   return window.location.origin + window.location.pathname;
-}
+}}
 
-function isPublicHttps(url) {
+function isPublicHttps(url) {{
   return url.startsWith("https://") && !url.includes("localhost") && !url.includes("127.0.0.1");
-}
+}}
 
-function getRegistroUrl(placa) {
+function getRegistroUrl(placa) {{
   const base = getBaseUrl();
   if (!placa) return base + "?modo=chofer";
   return base + "?modo=chofer&placa=" + encodeURIComponent(placa);
-}
+}}
 
-function getQrImgUrl(data, size = 220) {
+function getQrImgUrl(data, size = 220) {{
   return "https://api.qrserver.com/v1/create-qr-code/?margin=10&size=" + size + "x" + size + "&data=" + encodeURIComponent(data);
-}
+}}
 
-function badgeClass(estado) {
+function badgeClass(estado) {{
   if (estado === "Validado") return "b-ok";
   if (estado === "Pendiente de validar") return "b-pend";
   if (estado === "Dato incorrecto") return "b-bad";
   return "b-none";
-}
+}}
 
-function toWaNumber(tel) {
+function toWaNumber(tel) {{
   const digits = (tel || "").replace(/[^0-9]/g, "");
   if (!digits) return "";
   if (digits.startsWith("09") && digits.length === 10) return "593" + digits.slice(1);
   return digits;
-}
+}}
 
-function renderTodo() {
+function renderTodo() {{
   document.getElementById("publicBaseUrl").value = customPublicUrl;
   const base = getBaseUrl();
   const banner = document.getElementById("qrStatusBanner");
-  if (isPublicHttps(base)) {
+  if (isPublicHttps(base)) {{
     banner.className = "status-banner public";
-    banner.innerHTML = `✅ <b>Listo para escanear desde cualquier celular:</b> los QR apuntan a <code>${base}</code>`;
-  } else {
+    banner.innerHTML = `✅ <b>Listo para escanear desde cualquier celular:</b> los QR apuntan a <code>${{base}}</code>`;
+  }} else {{
     banner.className = "status-banner local";
-    banner.innerHTML = `⚠️ <b>Modo local/vista previa:</b> cuando subas este archivo a <b>GitHub Pages</b> (o pegues tu URL <code>https://...github.io/...</code> arriba), los QR funcionarán desde cualquier celular.`;
-  }
+    banner.innerHTML = `⚠️ <b>Modo local/vista previa:</b> al abrir desde GitHub Pages, los QR funcionarán desde cualquier celular.`;
+  }}
 
   renderResumen();
   renderMonitoreo();
@@ -656,9 +774,9 @@ function renderTodo() {
   renderSelects();
   renderHistorial();
   document.getElementById("generalLink").value = getRegistroUrl("");
-}
+}}
 
-function renderResumen() {
+function renderResumen() {{
   const f = document.getElementById("filterEstado").value;
   const total = unidades.length;
   const val = unidades.filter(u => u.estado === "Validado").length;
@@ -666,24 +784,24 @@ function renderResumen() {
   const bad = unidades.filter(u => u.estado === "Dato incorrecto").length;
   const sin = unidades.filter(u => u.estado === "Sin asignar").length;
   document.getElementById("resumenEstados").innerHTML = `
-    <button type="button" class="${f===''?'primary':''}" onclick="filtrarEstado('')">Todas: ${total}</button>
-    <button type="button" class="${f==='Validado'?'primary':''}" onclick="filtrarEstado('Validado')">Validadas: ${val}</button>
-    <button type="button" class="${f==='Pendiente de validar'?'primary':''}" onclick="filtrarEstado('Pendiente de validar')">Pendientes: ${pend}</button>
-    <button type="button" class="${f==='Dato incorrecto'?'primary':''}" onclick="filtrarEstado('Dato incorrecto')">Con error: ${bad}</button>
-    <button type="button" class="${f==='Sin asignar'?'primary':''}" onclick="filtrarEstado('Sin asignar')">Sin asignar: ${sin}</button>
+    <button type="button" class="${{f===''?'primary':''}}" onclick="filtrarEstado('')">Todas: ${{total}}</button>
+    <button type="button" class="${{f==='Validado'?'primary':''}}" onclick="filtrarEstado('Validado')">Validadas: ${{val}}</button>
+    <button type="button" class="${{f==='Pendiente de validar'?'primary':''}}" onclick="filtrarEstado('Pendiente de validar')">Pendientes: ${{pend}}</button>
+    <button type="button" class="${{f==='Dato incorrecto'?'primary':''}}" onclick="filtrarEstado('Dato incorrecto')">Con error: ${{bad}}</button>
+    <button type="button" class="${{f==='Sin asignar'?'primary':''}}" onclick="filtrarEstado('Sin asignar')">Sin asignar: ${{sin}}</button>
   `;
-}
+}}
 
-function filtrarEstado(est) {
+function filtrarEstado(est) {{
   document.getElementById("filterEstado").value = est;
   renderResumen();
   renderMonitoreo();
-}
+}}
 
-function renderMonitoreo() {
+function renderMonitoreo() {{
   const q = (document.getElementById("searchInput").value || "").toLowerCase();
   const est = document.getElementById("filterEstado").value;
-  const filtradas = unidades.filter(u => {
+  const filtradas = unidades.filter(u => {{
     const matchEst = !est || u.estado === est;
     const matchQ = !q ||
       u.placa.toLowerCase().includes(q) ||
@@ -691,15 +809,15 @@ function renderMonitoreo() {
       (u.c2 || "").toLowerCase().includes(q) ||
       u.transportista.toLowerCase().includes(q);
     return matchEst && matchQ;
-  });
+  }});
 
   const grid = document.getElementById("monitoreoGrid");
-  if (!filtradas.length) {
+  if (!filtradas.length) {{
     grid.innerHTML = `<div class="card muted">No hay unidades que coincidan con el filtro.</div>`;
     return;
-  }
+  }}
 
-  grid.innerHTML = filtradas.map(u => {
+  grid.innerHTML = filtradas.map(u => {{
     const wa1 = toWaNumber(u.tel1);
     const wa2 = toWaNumber(u.tel2);
     const waT = toWaNumber(u.telTrans);
@@ -709,192 +827,182 @@ function renderMonitoreo() {
     return `
       <div class="card">
         <div class="row" style="justify-content:space-between;">
-          <span class="unit-placa">${u.placa}</span>
-          <span class="badge ${badgeClass(u.estado)}">${u.estado}</span>
+          <span class="unit-placa">${{u.placa}}</span>
+          <span class="badge ${{badgeClass(u.estado)}}">${{u.estado}}</span>
         </div>
 
         <div class="driver-slot">
           <div class="driver-slot-head">
             <b>Transportista</b>
-            ${waT ? `<a target="_blank" style="text-decoration:none; background:#0c364f; color:#fff; padding:2px 7px; border-radius:6px; font-size:0.72rem; font-weight:700;" href="https://wa.me/${waT}?text=${encodeURIComponent('Hola, estado de la unidad ' + u.placa + ': ' + u.estado)}">WhatsApp</a>` : ""}
+            ${{waT ? `<a target="_blank" style="text-decoration:none; background:#0c364f; color:#fff; padding:2px 7px; border-radius:6px; font-size:0.72rem; font-weight:700;" href="https://wa.me/${{waT}}?text=${{encodeURIComponent('Hola, estado de la unidad ' + u.placa + ': ' + u.estado)}}">WhatsApp</a>` : ""}}
           </div>
-          <div>${u.transportista} · <span>${u.telTrans}</span></div>
+          <div>${{u.transportista}} · <span>${{u.telTrans}}</span></div>
         </div>
 
         <div class="driver-slot">
           <div class="driver-slot-head">
             <b>Conductor 1</b>
             <div class="row" style="gap:4px;">
-              ${wa1 ? `<a target="_blank" style="text-decoration:none; background:#16a34a; color:#fff; padding:2px 7px; border-radius:6px; font-size:0.72rem; font-weight:700;" href="https://wa.me/${wa1}?text=${encodeURIComponent('Hola, confirma tu registro en ' + u.placa + ': ' + linkReg)}">WA</a>` : ""}
-              ${u.c1 || u.tel1 ? `<button type="button" class="mini bad" onclick="quitarConductor('${u.placa}', 1)">Quitar conductor 1</button>` : ""}
+              ${{wa1 ? `<a target="_blank" style="text-decoration:none; background:#16a34a; color:#fff; padding:2px 7px; border-radius:6px; font-size:0.72rem; font-weight:700;" href="https://wa.me/${{wa1}}?text=${{encodeURIComponent('Hola, confirma tu registro en ' + u.placa + ': ' + linkReg)}}">WA</a>` : ""}}
+              ${{u.c1 || u.tel1 ? `<button type="button" class="mini bad" onclick="quitarConductor('${{u.placa}}', 1)">Quitar conductor 1</button>` : ""}}
             </div>
           </div>
-          <div>${u.c1 ? `${u.c1} · ${u.tel1 || "sin tel."}` : "<em class='muted'>Sin asignar</em>"}</div>
+          <div>${{u.c1 ? `${{u.c1}} · ${{u.tel1 || "sin tel."}}` : "<em class='muted'>Sin asignar</em>"}}</div>
         </div>
 
         <div class="driver-slot">
           <div class="driver-slot-head">
             <b>Conductor 2</b>
             <div class="row" style="gap:4px;">
-              ${wa2 ? `<a target="_blank" style="text-decoration:none; background:#16a34a; color:#fff; padding:2px 7px; border-radius:6px; font-size:0.72rem; font-weight:700;" href="https://wa.me/${wa2}?text=${encodeURIComponent('Hola, confirma tu registro en ' + u.placa + ': ' + linkReg)}">WA</a>` : ""}
-              ${u.c2 || u.tel2 ? `<button type="button" class="mini bad" onclick="quitarConductor('${u.placa}', 2)">Quitar conductor 2</button>` : ""}
+              ${{wa2 ? `<a target="_blank" style="text-decoration:none; background:#16a34a; color:#fff; padding:2px 7px; border-radius:6px; font-size:0.72rem; font-weight:700;" href="https://wa.me/${{wa2}}?text=${{encodeURIComponent('Hola, confirma tu registro en ' + u.placa + ': ' + linkReg)}}">WA</a>` : ""}}
+              ${{u.c2 || u.tel2 ? `<button type="button" class="mini bad" onclick="quitarConductor('${{u.placa}}', 2)">Quitar conductor 2</button>` : ""}}
             </div>
           </div>
-          <div>${u.c2 ? `${u.c2} · ${u.tel2 || "sin tel."}` : "<em class='muted'>Sin asignar</em>"}</div>
+          <div>${{u.c2 ? `${{u.c2}} · ${{u.tel2 || "sin tel."}}` : "<em class='muted'>Sin asignar</em>"}}</div>
         </div>
 
         <div class="actions">
-          <button type="button" class="mini primary" onclick="abrirModalQR('${u.placa}')">Ver QR</button>
-          <button type="button" class="mini ok" onclick="cambiarEstado('${u.placa}','Validado')">Validar</button>
-          ${esIncorrecto
-            ? `<button type="button" class="mini warn" onclick="quitarDatoIncorrecto('${u.placa}')">Quitar dato incorrecto</button>`
-            : `<button type="button" class="mini bad" onclick="cambiarEstado('${u.placa}','Dato incorrecto')">Dato incorrecto</button>`
-          }
+          <button type="button" class="mini primary" onclick="abrirModalQR('${{u.placa}}')">Ver QR</button>
+          <button type="button" class="mini ok" onclick="cambiarEstado('${{u.placa}}','Validado')">Validar</button>
+          ${{esIncorrecto
+            ? `<button type="button" class="mini warn" onclick="quitarDatoIncorrecto('${{u.placa}}')">Quitar dato incorrecto</button>`
+            : `<button type="button" class="mini bad" onclick="cambiarEstado('${{u.placa}}','Dato incorrecto')">Dato incorrecto</button>`
+          }}
         </div>
       </div>
     `;
-  }).join("");
-}
+  }}).join("");
+}}
 
-function renderQRs() {
+function renderQRs() {{
   const grid = document.getElementById("qrGrid");
-  grid.innerHTML = unidades.map(u => {
+  grid.innerHTML = unidades.map(u => {{
     const url = getRegistroUrl(u.placa);
     const qrSrc = getQrImgUrl(url, 220);
     return `
       <div class="card" style="text-align:center;">
-        <div class="unit-placa">${u.placa}</div>
-        <div class="muted">${u.transportista}</div>
+        <div class="unit-placa">${{u.placa}}</div>
+        <div class="muted">${{u.transportista}}</div>
         <div class="qr-box">
-          <img src="${qrSrc}" alt="QR ${u.placa}" width="180" height="180" loading="lazy">
+          <img src="${{qrSrc}}" alt="QR ${{u.placa}}" width="180" height="180" loading="lazy">
           <div class="muted" style="font-size:0.74rem;">Escanea para registrar conductor</div>
         </div>
         <div class="actions no-print" style="justify-content:center;">
-          <button type="button" class="mini primary" onclick="copiarTexto('${url}')">Copiar link</button>
-          <a href="${qrSrc}" download="QR_${u.placa}.png" target="_blank" style="background:#0c364f;">Descargar</a>
-          <button type="button" class="mini ok" onclick="abrirModoChofer('${u.placa}')">Probar</button>
+          <button type="button" class="mini primary" onclick="copiarTexto('${{url}}')">Copiar link</button>
+          <a href="${{qrSrc}}" download="QR_${{u.placa}}.png" target="_blank" style="background:#0c364f;">Descargar</a>
+          <button type="button" class="mini ok" onclick="abrirModoChofer('${{u.placa}}')">Probar</button>
         </div>
       </div>
     `;
-  }).join("");
-}
+  }}).join("");
+}}
 
-function renderDirectorio() {
+function renderDirectorio() {{
   const body = document.getElementById("directorioBody");
   body.innerHTML = unidades.map(u => `
     <tr>
-      <td><b>${u.placa}</b></td>
-      <td>${u.transportista}<br><span class="muted">${u.telTrans}</span></td>
-      <td>${u.c1 || "—"}<br><span class="muted">${u.tel1 || ""}</span></td>
-      <td>${u.c2 || "—"}<br><span class="muted">${u.tel2 || ""}</span></td>
-      <td><span class="badge ${badgeClass(u.estado)}">${u.estado}</span></td>
+      <td><b>${{u.placa}}</b></td>
+      <td>${{u.transportista}}<br><span class="muted">${{u.telTrans}}</span></td>
+      <td>${{u.c1 || "—"}}<br><span class="muted">${{u.tel1 || ""}}</span></td>
+      <td>${{u.c2 || "—"}}<br><span class="muted">${{u.tel2 || ""}}</span></td>
+      <td><span class="badge ${{badgeClass(u.estado)}}">${{u.estado}}</span></td>
       <td>
         <div class="row" style="gap:4px;">
-          <button type="button" class="mini primary" onclick="abrirModalQR('${u.placa}')">QR</button>
-          ${u.estado === "Dato incorrecto"
-            ? `<button type="button" class="mini warn" onclick="quitarDatoIncorrecto('${u.placa}')">Quitar error</button>`
-            : `<button type="button" class="mini bad" onclick="cambiarEstado('${u.placa}','Dato incorrecto')">Error</button>`}
+          <button type="button" class="mini primary" onclick="abrirModalQR('${{u.placa}}')">QR</button>
+          ${{u.estado === "Dato incorrecto"
+            ? `<button type="button" class="mini warn" onclick="quitarDatoIncorrecto('${{u.placa}}')">Quitar error</button>`
+            : `<button type="button" class="mini bad" onclick="cambiarEstado('${{u.placa}}','Dato incorrecto')">Error</button>`}}
         </div>
       </td>
     </tr>
   `).join("");
-}
+}}
 
-function renderSelects() {
-  const opts = unidades.map(u => `<option value="${u.placa}">${u.placa} — ${u.transportista}</option>`).join("");
+function renderSelects() {{
+  const opts = unidades.map(u => `<option value="${{u.placa}}">${{u.placa}} — ${{u.transportista}}</option>`).join("");
   document.getElementById("regPlaca").innerHTML = opts;
   document.getElementById("testPlacaSelect").innerHTML = opts;
   document.getElementById("choferPlacaSelect").innerHTML = opts;
-}
+}}
 
-function renderHistorial() {
+function renderHistorial() {{
   const body = document.getElementById("historialBody");
-  if (!historial.length) {
+  if (!historial.length) {{
     body.innerHTML = `<tr><td colspan="7" class="muted">Aún no hay registros o cambios en el historial.</td></tr>`;
     return;
-  }
+  }}
   body.innerHTML = historial.map(h => `
     <tr>
-      <td>${h.fecha}</td>
-      <td><b>${h.placa}</b></td>
-      <td>${h.accion}</td>
-      <td>${h.nombre || "—"}</td>
-      <td>${h.tel || "—"}</td>
-      <td>${h.turno || "—"}</td>
-      <td>${h.origen}</td>
+      <td>${{h.fecha}}</td>
+      <td><b>${{h.placa}}</b></td>
+      <td>${{h.accion}}</td>
+      <td>${{h.nombre || "—"}}</td>
+      <td>${{h.tel || "—"}}</td>
+      <td>${{h.turno || "—"}}</td>
+      <td>${{h.origen}}</td>
     </tr>
   `).join("");
-}
+}}
 
-function cambiarEstado(placa, nuevoEstado) {
+async function registrarCambio(u, accion, nombre, tel, turno, origen, msgToast) {{
+  const histEntry = {{
+    fecha: new Date().toLocaleString("es-EC"),
+    placa: u.placa, accion, nombre: nombre || "", tel: tel || "", turno: turno || u.turno, origen
+  }};
+  historial.unshift(histEntry);
+  guardarLocal();
+  renderTodo();
+  const ok = await guardarUnidadEnSupabase(u);
+  await guardarHistorialEnSupabase(histEntry);
+  if (ok) await cargarDesdeSupabase(false);
+  toast(msgToast);
+}}
+
+async function cambiarEstado(placa, nuevoEstado) {{
   const u = unidades.find(x => x.placa === placa);
   if (!u) return;
   u.estado = nuevoEstado;
-  historial.unshift({
-    fecha: new Date().toLocaleString("es-EC"),
-    placa, accion: "Estado: " + nuevoEstado, nombre: "", tel: "", turno: u.turno, origen: "Operador"
-  });
-  guardarDatos();
-  renderTodo();
-  toast("Unidad " + placa + " actualizada a: " + nuevoEstado);
-}
+  await registrarCambio(u, "Estado: " + nuevoEstado, "", "", u.turno, "Operador", "Unidad " + placa + " -> " + nuevoEstado);
+}}
 
-function quitarDatoIncorrecto(placa) {
+async function quitarDatoIncorrecto(placa) {{
   const u = unidades.find(x => x.placa === placa);
   if (!u) return;
   u.estado = (u.c1 || u.c2) ? "Validado" : "Sin asignar";
-  historial.unshift({
-    fecha: new Date().toLocaleString("es-EC"),
-    placa, accion: "Se quitó Dato incorrecto", nombre: "", tel: "", turno: u.turno, origen: "Operador"
-  });
-  guardarDatos();
-  renderTodo();
-  toast("Se quitó 'Dato incorrecto' en " + placa);
-}
+  await registrarCambio(u, "Se quitó Dato incorrecto", "", "", u.turno, "Operador", "Se quitó Dato incorrecto en " + placa);
+}}
 
-function quitarConductor(placa, num) {
+async function quitarConductor(placa, num) {{
   const u = unidades.find(x => x.placa === placa);
   if (!u) return;
   const anterior = num === 1 ? u.c1 : u.c2;
-  if (num === 1) { u.c1 = ""; u.tel1 = ""; }
-  else { u.c2 = ""; u.tel2 = ""; }
+  if (num === 1) {{ u.c1 = ""; u.tel1 = ""; }}
+  else {{ u.c2 = ""; u.tel2 = ""; }}
   if (!u.c1 && !u.c2) u.estado = "Sin asignar";
-  historial.unshift({
-    fecha: new Date().toLocaleString("es-EC"),
-    placa, accion: "Quitar Conductor " + num, nombre: anterior || "(vacío)", tel: "", turno: u.turno, origen: "Operador"
-  });
-  guardarDatos();
-  renderTodo();
-  toast("Se quitó Conductor " + num + " de " + placa);
-}
+  await registrarCambio(u, "Quitar Conductor " + num, anterior || "(vacío)", "", u.turno, "Operador", "Se quitó Conductor " + num + " de " + placa);
+}}
 
-function guardarRegistroManual() {
+async function guardarRegistroManual() {{
   const placa = document.getElementById("regPlaca").value;
   const slot = parseInt(document.getElementById("regSlot").value, 10);
   const nombre = document.getElementById("regNombre").value.trim();
   const tel = document.getElementById("regTel").value.trim();
   const turno = document.getElementById("regTurno").value;
-  if (!nombre) { toast("Ingresa el nombre del conductor."); return; }
+  if (!nombre) {{ toast("Ingresa el nombre del conductor."); return; }}
 
   const u = unidades.find(x => x.placa === placa);
-  if (u) {
-    if (slot === 1) { u.c1 = nombre; u.tel1 = tel; }
-    else { u.c2 = nombre; u.tel2 = tel; }
-    u.turno = turno;
-    u.estado = "Validado";
-  }
-  historial.unshift({
-    fecha: new Date().toLocaleString("es-EC"),
-    placa, accion: "Conductor " + slot, nombre, tel, turno, origen: "Operador"
-  });
-  guardarDatos();
-  renderTodo();
+  if (!u) return;
+  if (slot === 1) {{ u.c1 = nombre; u.tel1 = tel; }}
+  else {{ u.c2 = nombre; u.tel2 = tel; }}
+  u.turno = turno;
+  u.estado = "Validado";
+
   document.getElementById("regNombre").value = "";
   document.getElementById("regTel").value = "";
-  toast("Conductor " + slot + " guardado para " + placa);
-}
+  await registrarCambio(u, "Conductor " + slot, nombre, tel, turno, "Operador", "Conductor " + slot + " guardado en " + placa);
+}}
 
-function abrirModalQR(placa) {
+function abrirModalQR(placa) {{
   const u = unidades.find(x => x.placa === placa);
   if (!u) return;
   currentModalPlaca = placa;
@@ -907,17 +1015,17 @@ function abrirModalQR(placa) {
   document.getElementById("modalQrDownload").download = "QR_" + u.placa + ".png";
   document.getElementById("modalQrUrl").textContent = url;
   document.getElementById("qrModal").classList.remove("hidden");
-}
+}}
 
-function cerrarModalQR() {
+function cerrarModalQR() {{
   document.getElementById("qrModal").classList.add("hidden");
-}
+}}
 
-function copiarTexto(txt) {
+function copiarTexto(txt) {{
   navigator.clipboard.writeText(txt).then(() => toast("Link copiado al portapapeles")).catch(() => toast("No se pudo copiar automáticamente"));
-}
+}}
 
-function abrirModoChofer(placa) {
+function abrirModoChofer(placa) {{
   cerrarModalQR();
   document.getElementById("adminView").classList.add("hidden");
   document.getElementById("choferView").classList.remove("hidden");
@@ -925,67 +1033,79 @@ function abrirModoChofer(placa) {
   document.getElementById("choferNombre").value = "";
   document.getElementById("choferTel").value = "";
 
-  if (placa) {
+  if (placa) {{
     document.getElementById("placaPreseleccionada").classList.remove("hidden");
     document.getElementById("choferPlacaBadge").textContent = placa;
     document.getElementById("choferPlacaSelect").value = placa;
     document.getElementById("choferSelectPlacaWrap").classList.add("hidden");
-  } else {
+  }} else {{
     document.getElementById("placaPreseleccionada").classList.add("hidden");
     document.getElementById("choferSelectPlacaWrap").classList.remove("hidden");
-  }
+  }}
   setTimeout(() => document.getElementById("choferNombre").focus(), 100);
-}
+}}
 
-function volverAlPanel() {
-  window.history.replaceState({}, "", window.location.origin + window.location.pathname);
+function volverAlPanel() {{
+  window.history.replaceState({{}}, "", window.location.origin + window.location.pathname);
   document.getElementById("choferView").classList.add("hidden");
   document.getElementById("adminView").classList.remove("hidden");
-  renderTodo();
-}
+  cargarDesdeSupabase(false);
+}}
 
-function seleccionarTurno(t) {
+function seleccionarTurno(t) {{
   turnoSeleccionado = t;
   document.getElementById("btnTurnoDia").classList.toggle("sel", t === "Día");
   document.getElementById("btnTurnoNoche").classList.toggle("sel", t === "Noche");
-}
+}}
 
-function seleccionarSlot(s) {
+function seleccionarSlot(s) {{
   slotSeleccionado = s;
   document.getElementById("btnSlot1").classList.toggle("sel", s === 1);
   document.getElementById("btnSlot2").classList.toggle("sel", s === 2);
-}
+}}
 
-function enviarRegistroChofer() {
+async function enviarRegistroChofer() {{
   const placa = document.getElementById("choferPlacaSelect").value;
   const nombre = document.getElementById("choferNombre").value.trim();
   const tel = document.getElementById("choferTel").value.trim();
-  if (!nombre) {
+  if (!nombre) {{
     toast("Por favor ingresa tu nombre.");
     document.getElementById("choferNombre").focus();
     return;
-  }
-  const u = unidades.find(x => x.placa === placa);
-  if (u) {
-    if (slotSeleccionado === 1) { u.c1 = nombre; if (tel) u.tel1 = tel; }
-    else { u.c2 = nombre; if (tel) u.tel2 = tel; }
-    u.turno = turnoSeleccionado;
-    u.estado = "Pendiente de validar";
-  }
-  historial.unshift({
+  }}
+
+  const btn = document.getElementById("btnConfirmarChofer");
+  btn.disabled = true;
+  btn.textContent = "Guardando...";
+
+  await cargarDesdeSupabase(false);
+  const u = unidades.find(x => x.placa === placa) || {{
+    placa, transportista: "", telTrans: "", c1: "", tel1: "", c2: "", tel2: "", estado: "Pendiente de validar", turno: turnoSeleccionado
+  }};
+  if (slotSeleccionado === 1) {{ u.c1 = nombre; if (tel) u.tel1 = tel; }}
+  else {{ u.c2 = nombre; if (tel) u.tel2 = tel; }}
+  u.turno = turnoSeleccionado;
+  u.estado = "Pendiente de validar";
+
+  const histEntry = {{
     fecha: new Date().toLocaleString("es-EC"),
     placa, accion: "Conductor " + slotSeleccionado, nombre, tel, turno: turnoSeleccionado, origen: "QR Conductor"
-  });
-  guardarDatos();
+  }};
+  const ok = await guardarUnidadEnSupabase(u);
+  await guardarHistorialEnSupabase(histEntry);
+
+  btn.disabled = false;
+  btn.textContent = "Confirmar registro";
 
   const box = document.getElementById("choferConfirm");
-  box.innerHTML = `<b>¡Registro enviado!</b><br>Unidad: <b>${placa}</b> (Conductor ${slotSeleccionado})<br>Nombre: <b>${nombre}</b><br>Turno: ${turnoSeleccionado}`;
+  box.innerHTML = ok
+    ? `<b>¡Registro enviado y sincronizado!</b><br>Unidad: <b>${{placa}}</b> (Conductor ${{slotSeleccionado}})<br>Nombre: <b>${{nombre}}</b><br>Turno: ${{turnoSeleccionado}}`
+    : `<b>Guardado local (revisar Supabase):</b><br>Unidad: <b>${{placa}}</b> · ${{nombre}}`;
   box.classList.remove("hidden");
-  toast("Registro guardado para " + placa);
-}
+  toast(ok ? "Registro guardado en Supabase para " + placa : "Error al guardar en Supabase");
+}}
 
-/* Navegación por pestañas */
-document.getElementById("nav").addEventListener("click", (e) => {
+document.getElementById("nav").addEventListener("click", (e) => {{
   const btn = e.target.closest("button[data-tab]");
   if (!btn) return;
   const tab = btn.dataset.tab;
@@ -993,22 +1113,33 @@ document.getElementById("nav").addEventListener("click", (e) => {
   btn.classList.add("active");
   document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
   document.getElementById("tab-" + tab).classList.remove("hidden");
-});
+}});
 
 document.getElementById("searchInput").addEventListener("input", renderMonitoreo);
-document.getElementById("filterEstado").addEventListener("change", () => { renderResumen(); renderMonitoreo(); });
+document.getElementById("filterEstado").addEventListener("change", () => {{ renderResumen(); renderMonitoreo(); }});
 
 /* Inicialización */
-cargarDatos();
+cargarLocal();
 renderTodo();
+cargarDesdeSupabase(false);
+syncTimer = setInterval(() => {{
+  if (!document.getElementById("adminView").classList.contains("hidden")) {{
+    cargarDesdeSupabase(false);
+  }}
+}}, 8000);
 
-/* Detectar apertura desde código QR (?modo=chofer&placa=XXX) */
 const params = new URLSearchParams(location.search);
-if (params.get("modo") === "chofer") {
+if (params.get("modo") === "chofer") {{
   const placaParam = (params.get("placa") || "").toUpperCase();
   const existe = unidades.some(u => u.placa.toUpperCase() === placaParam);
   abrirModoChofer(existe ? placaParam : "");
-}
+}}
 </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_v4)
+
+print("Listo: index.html conectado a Supabase")
